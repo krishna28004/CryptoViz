@@ -604,6 +604,10 @@ export function encrypt(
   validateInput(input)
   validateKey(key)
 
+  if (options.mode && options.mode !== 'ECB') {
+    throw new CipherError('ALGORITHM_UNSUPPORTED', 'AES currently only supports ECB mode.')
+  }
+
   const inEnc = options.encoding || 'utf8'
   const inputBytes = toByteArray(input, inEnc)
 
@@ -644,6 +648,10 @@ export function decrypt(
 ): CipherResult {
   validateInput(input)
   validateKey(key)
+
+  if (options.mode && options.mode !== 'ECB') {
+    throw new CipherError('ALGORITHM_UNSUPPORTED', 'AES currently only supports ECB mode.')
+  }
 
   const inputBytes = toByteArray(input, 'hex')
   if (inputBytes.length % 16 !== 0) {

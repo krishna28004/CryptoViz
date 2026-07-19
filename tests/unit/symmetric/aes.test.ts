@@ -50,6 +50,19 @@ describe('AES Unit Tests', () => {
       expect(() => encrypt('test', '12345678')).toThrowError(CipherError)
       expect(() => encrypt('test', '12345678')).toThrow(/must be exactly 16, 24, or 32 bytes/)
     })
+
+    it('throws errors for unsupported cipher modes', () => {
+      const key = '1234567890123456'
+      // CBC throws
+      expect(() => encrypt('test', key, { mode: 'CBC' })).toThrowError(CipherError)
+      expect(() => encrypt('test', key, { mode: 'CBC' })).toThrow(/AES currently only supports ECB mode/)
+      
+      // ECB passes
+      expect(() => encrypt('test', key, { mode: 'ECB' })).not.toThrow()
+      
+      // undefined (e.g. instrument mode) passes
+      expect(() => encrypt('test', key, { instrument: true })).not.toThrow()
+    })
   })
 
   describe('AES Property-based Fuzzing', () => {
